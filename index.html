@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlyAway - Online Air Ticketing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-paper-plane"></i>
+        <span>Fly<strong>Away</strong></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#search">Search</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="login.html" class="btn-nav">Login</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+      <div class="cloud cloud3"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Explore The World<br /><span>With FlyAway</span></h1>
+      <p>Book flights to 500+ destinations worldwide at the best prices.</p>
+      <a href="#search" class="btn-hero">Book Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="plane-animation">✈</div>
+  </section>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section" id="search">
+    <div class="container">
+      <h2 class="section-title">Search Flights</h2>
+
+      <div class="trip-tabs">
+        <button class="tab active" onclick="setTrip('one')">One Way</button>
+        <button class="tab" onclick="setTrip('round')">Round Trip</button>
+      </div>
+
+      <div class="search-box">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> From</label>
+            <select id="from">
+              <option value="">Select City</option>
+              <option>Delhi (DEL)</option>
+              <option>Mumbai (BOM)</option>
+              <option>Kolkata (CCU)</option>
+              <option>Chennai (MAA)</option>
+              <option>Bangalore (BLR)</option>
+              <option>Hyderabad (HYD)</option>
+              <option>Guwahati (GAU)</option>
+              <option>Dubai (DXB)</option>
+              <option>London (LHR)</option>
+              <option>New York (JFK)</option>
+            </select>
+          </div>
+
+          <div class="swap-btn" onclick="swapCities()">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> To</label>
+            <select id="to">
+              <option value="">Select City</option>
+              <option>Delhi (DEL)</option>
+              <option>Mumbai (BOM)</option>
+              <option>Kolkata (CCU)</option>
+              <option>Chennai (MAA)</option>
+              <option>Bangalore (BLR)</option>
+              <option>Hyderabad (HYD)</option>
+              <option>Guwahati (GAU)</option>
+              <option>Dubai (DXB)</option>
+              <option>London (LHR)</option>
+              <option>New York (JFK)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-calendar"></i> Departure</label>
+            <input type="date" id="depart" />
+          </div>
+
+          <div class="form-group" id="returnGroup" style="display:none">
+            <label><i class="fas fa-calendar"></i> Return</label>
+            <input type="date" id="returnDate" />
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-users"></i> Passengers</label>
+            <select id="passengers">
+              <option>1 Adult</option>
+              <option>2 Adults</option>
+              <option>3 Adults</option>
+              <option>4 Adults</option>
+              <option>2 Adults, 1 Child</option>
+              <option>2 Adults, 2 Children</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-chair"></i> Class</label>
+            <select id="class">
+              <option>Economy</option>
+              <option>Business</option>
+              <option>First Class</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="search-btn" onclick="searchFlights()">
+          <i class="fas fa-search"></i> Search Flights
+        </button>
+      </div>
+
+      <!-- FLIGHT RESULTS -->
+      <div id="results" class="results-section" style="display:none">
+        <h3 class="results-title">Available Flights</h3>
+        <div id="flightCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS SECTION -->
+  <section class="offers-section" id="offers">
+    <div class="container">
+      <h2 class="section-title">Special Offers</h2>
+      <div class="offers-grid">
+        <div class="offer-card">
+          <div class="offer-badge">20% OFF</div>
+          <i class="fas fa-umbrella-beach offer-icon"></i>
+          <h3>Goa Holiday</h3>
+          <p>Book before 15 June and save big on Goa flights.</p>
+          <span class="offer-code">Use: GOA20</span>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">15% OFF</div>
+          <i class="fas fa-mountain offer-icon"></i>
+          <h3>Shimla Getaway</h3>
+          <p>Escape to the hills with flat 15% discount.</p>
+          <span class="offer-code">Use: HILLS15</span>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">₹500 OFF</div>
+          <i class="fas fa-city offer-icon"></i>
+          <h3>Metro Deals</h3>
+          <p>Flat ₹500 off on Delhi-Mumbai routes every Tuesday.</p>
+          <span class="offer-code">Use: METRO500</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US SECTION -->
+  <section class="why-section">
+    <div class="container">
+      <h2 class="section-title">Why Choose FlyAway?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-tag"></i>
+          <h3>Best Prices</h3>
+          <p>We compare hundreds of airlines to get you the cheapest fare.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Secure Booking</h3>
+          <p>Your payments and data are fully protected with us.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-headset"></i>
+          <h3>24/7 Support</h3>
+          <p>Our team is available round the clock to help you.</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-ticket-alt"></i>
+          <h3>Easy Cancellation</h3>
+          <p>Cancel or change your booking hassle-free anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-section" id="about">
+    <div class="container about-flex">
+      <div class="about-text">
+        <h2>About FlyAway</h2>
+        <p>FlyAway is an online air ticketing system. Our goal is to make
+          flight booking simple, fast, and affordable for everyone.</p>
+        <p>We provide a seamless experience from searching flights to booking tickets and managing your travel plans —
+          all in one place.</p>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> 500+ Destinations</li>
+          <li><i class="fas fa-check-circle"></i> 50+ Airlines</li>
+          <li><i class="fas fa-check-circle"></i> 1 Lakh+ Happy Customers</li>
+        </ul>
+      </div>
+      <div class="about-img">
+        <div class="plane-box">✈</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="bookingModal">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <h2><i class="fas fa-ticket-alt"></i> Book Your Flight</h2>
+      <div id="modalFlightInfo" class="modal-flight-info"></div>
+      <form onsubmit="confirmBooking(event)">
+        <div class="modal-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number" required />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" required />
+          </div>
+          <div class="form-group">
+            <label>Passport / Aadhaar No.</label>
+            <input type="text" placeholder="ID number" required />
+          </div>
+          <div class="form-group">
+            <label>Meal Preference</label>
+            <select>
+              <option>Vegetarian</option>
+              <option>Non-Vegetarian</option>
+              <option>Vegan</option>
+              <option>No Preference</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Payment Method</label>
+          <div class="payment-options">
+            <label><input type="radio" name="pay" value="card" checked /> Credit/Debit Card</label>
+            <label><input type="radio" name="pay" value="upi" /> UPI</label>
+            <label><input type="radio" name="pay" value="netbanking" /> Net Banking</label>
+          </div>
+        </div>
+        <button type="submit" class="search-btn">Confirm Booking <i class="fas fa-check"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i> Booking Confirmed! Check your email.
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px">
+          <i class="fas fa-paper-plane"></i>
+          <span>Fly<strong>Away</strong></span>
+        </div>
+        <p>Your trusted online flight booking platform.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#search">Search Flights</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-envelope"></i> support@flyaway.com</p>
+        <p><i class="fas fa-phone"></i> +91 7099828061</p>
+        <p><i class="fas fa-map-marker-alt"></i> Nagaon, Assam, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FlyAway. All rights reserved. | FlyAway</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
