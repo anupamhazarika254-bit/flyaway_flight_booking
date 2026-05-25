@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlyAway - Admin Login</title>
+  <link rel="stylesheet" href="admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="admin-login-page">
+
+  <div class="admin-login-wrap">
+    <div class="admin-login-box">
+      <div class="admin-login-logo">
+        <i class="fas fa-paper-plane"></i>
+        <span>Fly<strong>Away</strong></span>
+        <small>Admin Panel</small>
+      </div>
+
+      <h2>Admin Login</h2>
+      <p>Enter your credentials to access the admin dashboard.</p>
+
+      <form onsubmit="adminLogin(event)">
+        <div class="form-group">
+          <label><i class="fas fa-user-shield"></i> Admin Username</label>
+          <input type="text" id="adminUser" placeholder="Enter admin username" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="adminPass" placeholder="Enter password" required/>
+        </div>
+        <div id="loginError" class="login-error" style="display:none">
+          <i class="fas fa-exclamation-circle"></i> Invalid username or password.
+        </div>
+        <button type="submit" class="btn-save" style="width:100%;margin-top:10px">
+          Login to Dashboard <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="admin-hint">
+        <small>Default: <strong>admin</strong> / <strong>admin123</strong></small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function adminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value;
+      const pass = document.getElementById('adminPass').value;
+      const err  = document.getElementById('loginError');
+
+      // Simple check (in real project, this hits the backend API)
+      if (user === 'admin' && pass === 'admin123') {
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        err.style.display = 'flex';
+      }
+    }
+  </script>
+</body>
+</html>

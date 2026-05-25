@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlyAway Admin - Manage Flights</title>
+  <link rel="stylesheet" href="admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-paper-plane"></i>
+      <span>Fly<strong>Away</strong> <small>Admin</small></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="nav-item">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+      <a href="admin-flights.html" class="nav-item active">
+        <i class="fas fa-plane"></i> Manage Flights
+      </a>
+      <a href="admin-bookings.html" class="nav-item">
+        <i class="fas fa-ticket-alt"></i> Manage Bookings
+      </a>
+      <a href="admin-users.html" class="nav-item">
+        <i class="fas fa-users"></i> Manage Users
+      </a>
+      <a href="../index.html" class="nav-item">
+        <i class="fas fa-globe"></i> View Website
+      </a>
+      <a href="../login.html" class="nav-item logout">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h2 class="page-title">Manage Flights</h2>
+      <div class="topbar-right">
+        <span class="admin-name"><i class="fas fa-user-shield"></i> Admin</span>
+      </div>
+    </header>
+
+    <div class="content-body">
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <div class="search-input-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="flightSearch" placeholder="Search flights..." oninput="searchTable('flightSearch','flightsTable')" />
+        </div>
+        <button class="btn-add" onclick="openFlightModal()">
+          <i class="fas fa-plus"></i> Add New Flight
+        </button>
+      </div>
+
+      <!-- Flights Table -->
+      <div class="card">
+        <table class="data-table" id="flightsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Airline</th>
+              <th>Flight Code</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Date</th>
+              <th>Dep. Time</th>
+              <th>Price (₹)</th>
+              <th>Seats</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="flightTableBody">
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADD/EDIT FLIGHT MODAL -->
+  <div class="modal-overlay" id="flightModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3 id="flightModalTitle"><i class="fas fa-plane"></i> Add New Flight</h3>
+        <button onclick="closeFlightModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <form onsubmit="saveFlight(event)">
+        <div class="modal-grid">
+          <div class="form-group">
+            <label>Airline Name</label>
+            <input type="text" id="f_airline" placeholder="e.g. IndiGo" required/>
+          </div>
+          <div class="form-group">
+            <label>Flight Code</label>
+            <input type="text" id="f_code" placeholder="e.g. 6E-205" required/>
+          </div>
+          <div class="form-group">
+            <label>From City</label>
+            <select id="f_from" required>
+              <option value="">Select City</option>
+              <option>Delhi</option>
+              <option>Mumbai</option>
+              <option>Kolkata</option>
+              <option>Chennai</option>
+              <option>Bangalore</option>
+              <option>Hyderabad</option>
+              <option>Guwahati</option>
+              <option>Dubai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>To City</label>
+            <select id="f_to" required>
+              <option value="">Select City</option>
+              <option>Delhi</option>
+              <option>Mumbai</option>
+              <option>Kolkata</option>
+              <option>Chennai</option>
+              <option>Bangalore</option>
+              <option>Hyderabad</option>
+              <option>Guwahati</option>
+              <option>Dubai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Flight Date</label>
+            <input type="date" id="f_date" required/>
+          </div>
+          <div class="form-group">
+            <label>Departure Time</label>
+            <input type="time" id="f_dep" required/>
+          </div>
+          <div class="form-group">
+            <label>Arrival Time</label>
+            <input type="time" id="f_arr" required/>
+          </div>
+          <div class="form-group">
+            <label>Duration</label>
+            <input type="text" id="f_duration" placeholder="e.g. 2h 15m" required/>
+          </div>
+          <div class="form-group">
+            <label>Stops</label>
+            <select id="f_stops">
+              <option>Non-stop</option>
+              <option>1 Stop</option>
+              <option>2 Stops</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price (₹)</label>
+            <input type="number" id="f_price" placeholder="e.g. 3500" required/>
+          </div>
+          <div class="form-group">
+            <label>Available Seats</label>
+            <input type="number" id="f_seats" placeholder="e.g. 60" required/>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeFlightModal()">Cancel</button>
+          <button type="submit" class="btn-save"><i class="fas fa-save"></i> Save Flight</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="admin-modal small-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-trash"></i> Confirm Delete</h3>
+        <button onclick="closeDeleteModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <p style="margin:20px 0;color:#555">Are you sure you want to delete this flight? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-delete-confirm" onclick="confirmDelete()"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+  <script>
+    // Sample flights data
+    let flights = [
+      { id:1, airline:"IndiGo",    code:"6E-205", from:"Delhi",     to:"Mumbai",    date:"2024-07-10", dep:"06:00", arr:"08:15", duration:"2h 15m", stops:"Non-stop", price:3500, seats:60 },
+      { id:2, airline:"Air India", code:"AI-401", from:"Delhi",     to:"Mumbai",    date:"2024-07-10", dep:"09:30", arr:"12:00", duration:"2h 30m", stops:"Non-stop", price:4800, seats:45 },
+      { id:3, airline:"SpiceJet",  code:"SG-101", from:"Mumbai",    to:"Bangalore", date:"2024-07-10", dep:"13:00", arr:"15:40", duration:"2h 40m", stops:"Non-stop", price:3100, seats:30 },
+      { id:4, airline:"Vistara",   code:"UK-801", from:"Bangalore", to:"Delhi",     date:"2024-07-11", dep:"17:15", arr:"19:30", duration:"2h 15m", stops:"Non-stop", price:5200, seats:50 },
+      { id:5, airline:"GoAir",     code:"G8-502", from:"Delhi",     to:"Guwahati",  date:"2024-07-12", dep:"20:45", arr:"23:20", duration:"2h 35m", stops:"1 Stop",   price:2800, seats:20 },
+      { id:6, airline:"IndiGo",    code:"6E-306", from:"Guwahati",  to:"Kolkata",   date:"2024-07-13", dep:"07:00", arr:"08:20", duration:"1h 20m", stops:"Non-stop", price:2200, seats:55 },
+    ];
+
+    let editingId   = null;
+    let deletingId  = null;
+
+    function renderFlights() {
+      const tbody = document.getElementById('flightTableBody');
+      tbody.innerHTML = flights.map((f, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${f.airline}</strong></td>
+          <td>${f.code}</td>
+          <td>${f.from}</td>
+          <td>${f.to}</td>
+          <td>${f.date}</td>
+          <td>${f.dep}</td>
+          <td>₹${f.price.toLocaleString()}</td>
+          <td><span class="${f.seats <= 10 ? 'low-seats' : ''}">${f.seats}</span></td>
+          <td class="action-btns">
+            <button class="btn-edit" onclick="editFlight(${f.id})"><i class="fas fa-edit"></i></button>
+            <button class="btn-del" onclick="deleteFlight(${f.id})"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openFlightModal(id = null) {
+      editingId = id;
+      document.getElementById('flightModalTitle').innerHTML = id
+        ? '<i class="fas fa-edit"></i> Edit Flight'
+        : '<i class="fas fa-plane"></i> Add New Flight';
+      if (id) {
+        const f = flights.find(x => x.id === id);
+        document.getElementById('f_airline').value   = f.airline;
+        document.getElementById('f_code').value      = f.code;
+        document.getElementById('f_from').value      = f.from;
+        document.getElementById('f_to').value        = f.to;
+        document.getElementById('f_date').value      = f.date;
+        document.getElementById('f_dep').value       = f.dep;
+        document.getElementById('f_arr').value       = f.arr;
+        document.getElementById('f_duration').value  = f.duration;
+        document.getElementById('f_stops').value     = f.stops;
+        document.getElementById('f_price').value     = f.price;
+        document.getElementById('f_seats').value     = f.seats;
+      } else {
+        document.querySelector('#flightModal form').reset();
+      }
+      document.getElementById('flightModal').classList.add('active');
+    }
+
+    function closeFlightModal() {
+      document.getElementById('flightModal').classList.remove('active');
+    }
+
+    function editFlight(id) { openFlightModal(id); }
+
+    function saveFlight(e) {
+      e.preventDefault();
+      const newFlight = {
+        id       : editingId || (flights.length + 1),
+        airline  : document.getElementById('f_airline').value,
+        code     : document.getElementById('f_code').value,
+        from     : document.getElementById('f_from').value,
+        to       : document.getElementById('f_to').value,
+        date     : document.getElementById('f_date').value,
+        dep      : document.getElementById('f_dep').value,
+        arr      : document.getElementById('f_arr').value,
+        duration : document.getElementById('f_duration').value,
+        stops    : document.getElementById('f_stops').value,
+        price    : parseInt(document.getElementById('f_price').value),
+        seats    : parseInt(document.getElementById('f_seats').value),
+      };
+      if (editingId) {
+        flights = flights.map(f => f.id === editingId ? newFlight : f);
+        showToast('Flight updated successfully!', 'success');
+      } else {
+        flights.push(newFlight);
+        showToast('Flight added successfully!', 'success');
+      }
+      closeFlightModal();
+      renderFlights();
+    }
+
+    function deleteFlight(id) {
+      deletingId = id;
+      document.getElementById('deleteModal').classList.add('active');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').classList.remove('active');
+    }
+
+    function confirmDelete() {
+      flights = flights.filter(f => f.id !== deletingId);
+      closeDeleteModal();
+      renderFlights();
+      showToast('Flight deleted.', 'error');
+    }
+
+    renderFlights();
+  </script>
+</body>
+</html>

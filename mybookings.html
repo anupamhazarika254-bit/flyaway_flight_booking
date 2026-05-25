@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlyAway - My Bookings</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-paper-plane"></i>
+        <span>Fly<strong>Away</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mybookings.html" class="active-link">My Bookings</a></li>
+        <li><a href="login.html" class="btn-nav">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="bookings-page">
+    <div class="container">
+      <h2 class="section-title">My Bookings</h2>
+
+      <div class="bookings-filter">
+        <button class="tab active" onclick="filterBooking('all', this)">All</button>
+        <button class="tab" onclick="filterBooking('upcoming', this)">Upcoming</button>
+        <button class="tab" onclick="filterBooking('completed', this)">Completed</button>
+        <button class="tab" onclick="filterBooking('cancelled', this)">Cancelled</button>
+      </div>
+
+      <div id="bookingList" class="booking-list"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2024 FlyAway. All rights reserved. | Diploma 4th Sem Project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Sample bookings data
+    const bookings = [
+      { id: "FA1023", from: "Delhi (DEL)", to: "Mumbai (BOM)", date: "2024-07-10", time: "08:30 AM", airline: "IndiGo", price: "₹4,200", status: "upcoming", seat: "12A" },
+      { id: "FA0987", from: "Guwahati (GAU)", to: "Delhi (DEL)", date: "2024-06-01", time: "11:00 AM", airline: "Air India", price: "₹5,800", status: "completed", seat: "7C" },
+      { id: "FA0876", from: "Mumbai (BOM)", to: "Bangalore (BLR)", date: "2024-05-15", time: "02:15 PM", airline: "SpiceJet", price: "₹3,500", status: "cancelled", seat: "20B" },
+    ];
+
+    function filterBooking(type, btn) {
+      document.querySelectorAll('.bookings-filter .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderBookings(type);
+    }
+
+    function renderBookings(filter) {
+      const list = document.getElementById('bookingList');
+      const filtered = filter === 'all' ? bookings : bookings.filter(b => b.status === filter);
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="no-booking"><i class="fas fa-ticket-alt"></i><p>No ${filter} bookings found.</p></div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(b => `
+        <div class="booking-card ${b.status}">
+          <div class="booking-header">
+            <span class="booking-id">Booking ID: <strong>${b.id}</strong></span>
+            <span class="booking-status ${b.status}">${b.status.toUpperCase()}</span>
+          </div>
+          <div class="booking-body">
+            <div class="booking-route">
+              <div class="b-city"><span>${b.from}</span></div>
+              <div class="b-arrow"><i class="fas fa-plane"></i></div>
+              <div class="b-city"><span>${b.to}</span></div>
+            </div>
+            <div class="booking-details">
+              <span><i class="fas fa-calendar"></i> ${b.date}</span>
+              <span><i class="fas fa-clock"></i> ${b.time}</span>
+              <span><i class="fas fa-plane-departure"></i> ${b.airline}</span>
+              <span><i class="fas fa-chair"></i> Seat ${b.seat}</span>
+              <span><i class="fas fa-rupee-sign"></i> ${b.price}</span>
+            </div>
+          </div>
+          <div class="booking-actions">
+            <button class="btn-secondary" onclick="downloadTicket('${b.id}')"><i class="fas fa-download"></i> Download Ticket</button>
+            ${b.status === 'upcoming' ? `<button class="btn-danger" onclick="cancelBooking('${b.id}')"><i class="fas fa-times"></i> Cancel</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadTicket(id) {
+      alert('Ticket ' + id + ' download started!');
+    }
+
+    function cancelBooking(id) {
+      if (confirm('Are you sure you want to cancel booking ' + id + '?')) {
+        alert('Booking ' + id + ' has been cancelled.');
+      }
+    }
+
+    renderBookings('all');
+  </script>
+</body>
+</html>

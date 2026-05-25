@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlyAway Admin - Manage Users</title>
+  <link rel="stylesheet" href="admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-paper-plane"></i>
+      <span>Fly<strong>Away</strong> <small>Admin</small></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin-dashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="admin-flights.html"   class="nav-item"><i class="fas fa-plane"></i> Manage Flights</a>
+      <a href="admin-bookings.html"  class="nav-item"><i class="fas fa-ticket-alt"></i> Manage Bookings</a>
+      <a href="admin-users.html"     class="nav-item active"><i class="fas fa-users"></i> Manage Users</a>
+      <a href="../index.html"        class="nav-item"><i class="fas fa-globe"></i> View Website</a>
+      <a href="../login.html"        class="nav-item logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <h2 class="page-title">Manage Users</h2>
+      <div class="topbar-right">
+        <span class="admin-name"><i class="fas fa-user-shield"></i> Admin</span>
+      </div>
+    </header>
+
+    <div class="content-body">
+
+      <div class="action-bar">
+        <div class="search-input-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="userSearch" placeholder="Search by name or email..." oninput="searchTable('userSearch','usersTable')"/>
+        </div>
+        <div class="filter-group">
+          <select onchange="filterUsers(this.value)">
+            <option value="all">All Users</option>
+            <option value="active">Active</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="data-table" id="usersTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Bookings</th>
+              <th>Joined</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VIEW USER MODAL -->
+  <div class="modal-overlay" id="userViewModal">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-user"></i> User Details</h3>
+        <button onclick="closeUserModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="userModalBody" class="view-details"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeUserModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+  <script>
+    let users = [
+      { id:1, name:"Rahul Sharma",  email:"rahul@gmail.com",  phone:"9876543210", bookings:5, joined:"2024-01-15", status:"active"  },
+      { id:2, name:"Priya Das",     email:"priya@gmail.com",  phone:"9876501234", bookings:3, joined:"2024-02-20", status:"active"  },
+      { id:3, name:"Amit Patel",    email:"amit@gmail.com",   phone:"9123456789", bookings:1, joined:"2024-03-10", status:"blocked" },
+      { id:4, name:"Sneha Roy",     email:"sneha@gmail.com",  phone:"8765432109", bookings:8, joined:"2024-01-05", status:"active"  },
+      { id:5, name:"Rohan Nath",    email:"rohan@gmail.com",  phone:"7654321098", bookings:2, joined:"2024-04-18", status:"active"  },
+      { id:6, name:"Ananya Singh",  email:"ananya@gmail.com", phone:"6543210987", bookings:6, joined:"2024-02-28", status:"active"  },
+      { id:7, name:"Test User",     email:"test@flyaway.com", phone:"9000000000", bookings:0, joined:"2024-05-01", status:"active"  },
+    ];
+
+    let allUsers = [...users];
+
+    function renderUsers(data) {
+      const tbody = document.getElementById('usersBody');
+      tbody.innerHTML = data.map((u, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>
+            <div class="user-avatar-row">
+              <div class="user-avatar">${u.name.charAt(0)}</div>
+              ${u.name}
+            </div>
+          </td>
+          <td>${u.email}</td>
+          <td>${u.phone}</td>
+          <td><span class="booking-count">${u.bookings}</span></td>
+          <td>${u.joined}</td>
+          <td>
+            <span class="badge ${u.status === 'active' ? 'confirmed' : 'cancelled'}">
+              ${u.status.charAt(0).toUpperCase() + u.status.slice(1)}
+            </span>
+          </td>
+          <td class="action-btns">
+            <button class="btn-view" onclick="viewUser(${u.id})" title="View"><i class="fas fa-eye"></i></button>
+            <button class="${u.status === 'active' ? 'btn-del' : 'btn-edit'}" onclick="toggleBlock(${u.id})" title="${u.status === 'active' ? 'Block' : 'Unblock'}">
+              <i class="fas fa-${u.status === 'active' ? 'ban' : 'check'}"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterUsers(status) {
+      if (status === 'all') renderUsers(allUsers);
+      else renderUsers(allUsers.filter(u => u.status === status));
+    }
+
+    function viewUser(id) {
+      const u = allUsers.find(x => x.id === id);
+      document.getElementById('userModalBody').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-item"><label>Full Name</label><span>${u.name}</span></div>
+          <div class="detail-item"><label>Status</label><span class="badge ${u.status === 'active' ? 'confirmed' : 'cancelled'}">${u.status}</span></div>
+          <div class="detail-item"><label>Email</label><span>${u.email}</span></div>
+          <div class="detail-item"><label>Phone</label><span>${u.phone}</span></div>
+          <div class="detail-item"><label>Total Bookings</label><span>${u.bookings}</span></div>
+          <div class="detail-item"><label>Joined On</label><span>${u.joined}</span></div>
+        </div>
+      `;
+      document.getElementById('userViewModal').classList.add('active');
+    }
+
+    function closeUserModal() {
+      document.getElementById('userViewModal').classList.remove('active');
+    }
+
+    function toggleBlock(id) {
+      allUsers = allUsers.map(u => {
+        if (u.id === id) {
+          const newStatus = u.status === 'active' ? 'blocked' : 'active';
+          showToast(`User ${newStatus === 'blocked' ? 'blocked' : 'unblocked'} successfully.`, newStatus === 'blocked' ? 'error' : 'success');
+          return { ...u, status: newStatus };
+        }
+        return u;
+      });
+      renderUsers(allUsers);
+    }
+
+    renderUsers(allUsers);
+  </script>
+</body>
+</html>
